@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZERO LEAK AUDIT RADAR — Tactical Treasury & Forensic Expense Command Center</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070B14',
+            panel: '#0C1220',
+            panelHover: '#111A2E',
+            hairline: '#1E293B',
+            tungsten: '#F59E0B',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070B14;
+      color: #E2E8F0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.05) 0%, transparent 38%),
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.05) 0%, transparent 35%),
+        linear-gradient(to right, rgba(30, 41, 59, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.28) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tactical Radar Sweep Animation */
+    @keyframes radar-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .radar-sweep {
+      transform-origin: 44px 44px;
+      animation: radar-spin 3.6s linear infinite;
+    }
+
+    @keyframes blip-pulse {
+      0%, 100% { opacity: 0.25; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .radar-blip-1 {
+      transform-origin: 58px 26px;
+      animation: blip-pulse 2.4s ease-in-out infinite;
+    }
+
+    .radar-blip-2 {
+      transform-origin: 27px 56px;
+      animation: blip-pulse 3.1s ease-in-out infinite 0.9s;
+    }
+
+    @keyframes alert-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 18px 2px rgba(239, 68, 68, 0.18); }
+    }
+
+    .quarantine-glow {
+      animation: alert-glow 2.4s infinite;
+    }
+
+    /* Custom subtle dark scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070B14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-obsidian">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TACTICAL HEADER & 10-MARK CIPHER DECODER TELEMETRY BAR             -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-slate-800/90 shadow-2xl">
+    <!-- Top Micro-Telemetry Strip -->
+    <div class="bg-slate-950/90 border-b border-slate-800/80 px-4 sm:px-6 lg:px-8 py-1.5 text-[11px] font-mono text-slate-400">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+            SYS.ONLINE // DETERMINISTIC ZERO-TRUST CORE
+          </span>
+          <span class="hidden md:inline text-slate-600">|</span>
+          <span class="hidden md:inline text-slate-400">SAMAGRA DEPT. OF COMPUTER SCIENCE • ROUND 2 DECODE &amp; BUILD</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span>FEST WINDOW: <strong id="headerWindowDisplay" class="text-amber-400">2026-12-01 → 2026-12-06</strong></span>
+          <span class="text-slate-600">|</span>
+          <span>AUDIT DATE: <strong id="headerAuditDateDisplay" class="text-slate-200">2026-12-05</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Command Header -->
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+
+        <!-- Left: Live Radar Widget + Official Decoded Title + Cipher Pill -->
+        <div class="flex items-start sm:items-center gap-4">
+          <!-- Animated Tactical Radar SVG -->
+          <div class="relative w-[88px] h-[88px] rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center shrink-0 shadow-inner">
+            <svg width="88" height="88" viewBox="0 0 88 88" class="overflow-visible">
+              <defs>
+                <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10B981" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <!-- Concentric Radar Rings -->
+              <circle cx="44" cy="44" r="36" fill="none" stroke="#1E293B" stroke-width="1" />
+              <circle cx="44" cy="44" r="24" fill="none" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 2" />
+              <circle cx="44" cy="44" r="12" fill="none" stroke="#1E293B" stroke-width="1" />
+              <!-- Crosshairs -->
+              <line x1="44" y1="6" x2="44" y2="82" stroke="#1E293B" stroke-width="1" />
+              <line x1="6" y1="44" x2="82" y2="44" stroke="#1E293B" stroke-width="1" />
+              <!-- Rotating Sweep Sector -->
+              <g class="radar-sweep">
+                <path d="M44,44 L44,8 A36,36 0 0,1 75,26 Z" fill="url(#sweepGrad)" />
+                <line x1="44" y1="44" x2="44" y2="8" stroke="#10B981" stroke-width="1.5" />
+              </g>
+              <!-- Detected Fraud Blips -->
+              <circle cx="58" cy="26" r="3" fill="#EF4444" class="radar-blip-1" />
+              <circle cx="27" cy="56" r="2.5" fill="#F59E0B" class="radar-blip-2" />
+              <!-- Center Emitter -->
+              <circle cx="44" cy="44" r="3" fill="#10B981" />
+            </svg>
+          </div>
+
+          <!-- Title & Cipher Decoder Trigger -->
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                ZERO LEAK AUDIT RADAR
+              </h1>
+              <button
+                type="button"
+                onclick="toggleCipherDrawer()"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/40 hover:bg-amber-500/25 transition cursor-pointer"
+                title="Click to inspect the 10-Mark Jumbled Topic Clue Decoding Matrix"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                CIPHER DECODED (10/10 PTS)
+                <svg id="cipherChevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-400">
+              <span class="text-slate-200 font-semibold">Zero Leak Budget Audit Radar</span> — Deterministic Expense Verification, Duplicate Receipt Trap &amp; Treasury Hard-Lock Engine
+            </p>
+
+            <!-- Compact Inline Cipher Mapping Strip -->
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5 font-mono text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400">
+                <span class="text-rose-400 line-through">OREZ</span> → <strong class="text-emerald-400">ZERO</strong>
+              </span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400">
+                <span class="text-rose-400 line-through">KAEL</span> → <strong class="text-emerald-400">LEAK</strong>
+              </span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400">
+                <span class="text-rose-400 line-through">TEGDUB</span> → <strong class="text-emerald-400">BUDGET</strong>
+              </span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400">
+                <span class="text-rose-400 line-through">UA+TID</span> → <strong class="text-emerald-400">AUDIT</strong>
+              </span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400">
+                <span class="text-rose-400 line-through">RADAR</span> → <strong class="text-emerald-400">RADAR</strong>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Active Telemetry Status & Command Buttons -->
+        <div class="flex flex-col sm:flex-row xl:flex-col items-start sm:items-center xl:items-end justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold">
+              ● 6 Deterministic Rules Active
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 font-semibold">
+              Leakage Blocked: <strong id="headerLeakPrevented" class="tabular-nums">₹0</strong>
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="openTreasuryConfigModal()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/30 transition cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              Treasury Config
+            </button>
+
+            <button
+              type="button"
+              onclick="openBulkImporterModal()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-sky-300 border border-sky-500/30 transition cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              Batch CSV/JSON Scan
+            </button>
+
+            <button
+              type="button"
+              onclick="exportLedgerCSV()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/30 transition cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Export CSV
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expandable 10-Mark Cipher Cryptanalysis Matrix -->
+      <div id="cipherDrawer" class="hidden mt-4 pt-4 border-t border-slate-800/90">
+        <div class="bg-slate-950/90 border border-amber-500/30 rounded-xl p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-display text-sm font-bold text-amber-300 uppercase tracking-wider">
+                Round 2 Jumbled Topic Clue — Cryptographic Unscramble Breakdown
+              </h2>
+              <p class="text-xs text-slate-400">Reverse-string &amp; anagram recombination of the 6 scrambled tokens from the participant brief:</p>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              OFFICIAL TITLE: ZERO LEAK BUDGET AUDIT RADAR
+            </span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 font-mono text-xs">
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+              <span class="text-slate-500 block text-[10px]">TOKEN 01 (REVERSE)</span>
+              <span class="text-rose-400 font-bold">O-R-E-Z</span> → <span class="text-emerald-400 font-extrabold">ZERO</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+              <span class="text-slate-500 block text-[10px]">TOKEN 02 (REVERSE)</span>
+              <span class="text-rose-400 font-bold">K-A-E-L</span> → <span class="text-emerald-400 font-extrabold">LEAK</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+              <span class="text-slate-500 block text-[10px]">TOKEN 03 (REVERSE)</span>
+              <span class="text-rose-400 font-bold">T-E-G-D-U-B</span> → <span class="text-emerald-400 font-extrabold">BUDGET</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+              <span class="text-slate-500 block text-[10px]">TOKENS 04+05 (MERGE)</span>
+              <span class="text-rose-400 font-bold">U-A + T-I-D</span> → <span class="text-emerald-400 font-extrabold">AUDIT</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+              <span class="text-slate-500 block text-[10px]">TOKEN 06 (PALINDROME)</span>
+              <span class="text-rose-400 font-bold">R-A-D-A-R</span> → <span class="text-emerald-400 font-extrabold">RADAR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN TACTICAL COMMAND WORKSPACE                                       -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- LIVE AUDIT TELEMETRY TOAST BANNER -->
+    <div id="liveAuditToast" class="hidden rounded-xl border p-4 transition-all duration-200"></div>
+
+    <!-- =================================================================== -->
+    <!-- 2. LIVE LEAK-LOCKED TREASURY KPI STRIP (4 CARDS)                    -->
+    <!-- =================================================================== -->
+    <section aria-label="Treasury Telemetry KPIs" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <!-- Card 1: Total Treasury Allocation -->
+      <div class="bg-panel border border-hairline rounded-xl p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">01 // Total Treasury Allocation</span>
+          <button
+            type="button"
+            onclick="openTreasuryConfigModal()"
+            class="font-mono text-[11px] text-amber-400 hover:text-amber-300 underline cursor-pointer"
+          >
+            Edit Cap
+          </button>
+        </div>
+        <div class="mt-2.5 flex items-baseline justify-between">
+          <p id="kpiTotalBudget" class="font-mono text-2xl sm:text-3xl font-bold text-white tabular-nums">₹1,50,000</p>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+          <span>Authorized Fest Pool</span>
+          <span class="font-mono text-slate-300">5 Budget Heads</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Verified & Disbursed (Approved) -->
+      <div class="bg-panel border border-emerald-500/30 rounded-xl p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">02 // Verified &amp; Disbursed</span>
+          <span id="kpiApprovedCountBadge" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            0 PASSED
+          </span>
+        </div>
+        <div class="mt-2.5">
+          <p id="kpiApprovedSpend" class="font-mono text-2xl sm:text-3xl font-bold text-emerald-400 tabular-nums">₹0</p>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+          <span>Treasury Utilization</span>
+          <span id="kpiUtilizationRatio" class="font-mono text-emerald-300 font-semibold">0.0%</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Leak-Locked Remaining Balance -->
+      <div class="bg-panel border border-amber-500/30 rounded-xl p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-400">03 // Leak-Locked Balance</span>
+          <span class="inline-flex items-center gap-1 font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+            </svg>
+            LOCKED
+          </span>
+        </div>
+        <div class="mt-2.5">
+          <p id="kpiRemainingBalance" class="font-mono text-2xl sm:text-3xl font-bold text-white tabular-nums">₹1,50,000</p>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+          <span>Shielded From Disputes</span>
+          <span class="font-mono text-amber-300">Zero Leakage</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Quarantined Fraud / Breach Blocked -->
+      <div class="bg-panel border border-rose-500/40 rounded-xl p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-rose-400">04 // Quarantined Leakage</span>
+          <span id="kpiQuarantinedCountBadge" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">
+            0 TRAPPED
+          </span>
+        </div>
+        <div class="mt-2.5">
+          <p id="kpiQuarantinedTotal" class="font-mono text-2xl sm:text-3xl font-bold text-rose-400 tabular-nums">₹0</p>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+          <span>Funds Saved From Fraud</span>
+          <span class="font-mono text-rose-300 font-semibold">Vault Isolated</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. INTERACTIVE CATEGORY BUDGET LOCK METERS                          -->
+    <!-- =================================================================== -->
+    <section class="bg-panel border border-hairline rounded-xl p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-800/90">
+        <div>
+          <h2 class="font-display text-base font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            Category Budget Hard-Lock Meters
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Real-time deterministic cap enforcement. Any claim exceeding remaining category headroom triggers <code class="font-mono text-rose-400">RULE-04 [CAT_BREACH]</code>.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 font-mono text-[11px] text-slate-400">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500"></span> Nominal (&lt;75%)</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-500"></span> High (&ge;75%)</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-rose-500"></span> Locked / Breach Blocked</span>
+        </div>
+      </div>
+
+      <div id="categoryMetersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 pt-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. FORENSIC CLAIM INGESTION TERMINAL & TRAP SIMULATOR               -->
+    <!-- =================================================================== -->
+    <section class="bg-panel border border-hairline rounded-xl overflow-hidden shadow-xl">
+      <!-- Terminal Header + One-Click Trap Simulator Buttons -->
+      <div class="bg-slate-950/90 border-b border-slate-800 px-5 py-4 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <div>
+          <h2 class="font-display text-base font-bold text-white flex items-center gap-2">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            Forensic Claim Ingestion &amp; Trap Simulator
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Enter a reimbursement claim or fire one-click fraud scenarios to test the 6-Point Deterministic Rule Engine live.
+          </p>
+        </div>
+
+        <!-- One-Click Trap & Demo Suite -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="loadFestTrapDataset()"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm transition cursor-pointer"
+          >
+            Load Fest Trap Dataset (10 Claims)
+          </button>
+          <button
+            type="button"
+            onclick="injectScenario('valid')"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition cursor-pointer"
+          >
+            Inject Valid Claim
+          </button>
+          <button
+            type="button"
+            onclick="injectScenario('dup_upi')"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 transition cursor-pointer"
+          >
+            Trap: Duplicate UPI ID
+          </button>
+          <button
+            type="button"
+            onclick="injectScenario('split_clone')"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-pink-500/15 hover:bg-pink-500/25 text-pink-300 border border-pink-500/40 transition cursor-pointer"
+          >
+            Trap: Split-Bill Clone
+          </button>
+          <button
+            type="button"
+            onclick="injectScenario('edited_date')"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/40 transition cursor-pointer"
+          >
+            Trap: Edited / Future Date
+          </button>
+          <button
+            type="button"
+            onclick="injectScenario('cat_breach')"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/40 transition cursor-pointer"
+          >
+            Trap: Category Cap Breach
+          </button>
+          <button
+            type="button"
+            onclick="clearAllLedger()"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition cursor-pointer"
+          >
+            Clear / Reset Ledger
+          </button>
+        </div>
+      </div>
+
+      <!-- Claim Form + Live Receipt Metadata Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left 8 Cols: Claim Submission Form -->
+        <form id="forensicClaimForm" onsubmit="handleFormSubmit(event)" class="lg:col-span-8 p-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 border-b lg:border-b-0 lg:border-r border-slate-800">
+          <div>
+            <label for="inputClaimId" class="block font-mono text-[11px] font-semibold uppercase text-slate-400 mb-1">Claim ID (Auto / Custom)</label>
+            <input
+              type="text"
+              id="inputClaimId"
+              required
+              placeholder="CLM-101"
+              class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-amber-400"
+            />
+          </div>
+
+          <div>
+            <label for="inputClaimant" class="block font-mono text-[11px] font-semibold uppercase text-slate-400 mb-1">Claimant &amp; Committee *</label>
+            <input
+              type="text"
+              id="inputClaimant"
+              required
+              placeholder="e.g., Rohan M. (Stage Ops)"
+              class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-400"
+            />
+          </div>
+
+          <div>
+            <label for="inputVendor" class="block font-mono text-[11px] font-semibold uppercase text-slate-400 mb-1">Vendor / Merchant Name *</label>
+            <input
+              type="text"
+              id="inputVendor"
+              required
+              oninput="updateReceiptInspector()"
+              placeholder="e.g., Decibel Pro Audio"
+              class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-400"
+            />
+          </div>
+
+          <div>
+            <label for="inputCategory" class="block font-mono text-[11px] font-semibold uppercase text-slate-400 mb-1">Budget Category *</label>
+            <select
+              id="inputCategory"
+              required
+              onchange="updateReceiptInspector()"
+              class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-400"
+            >
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div>
+            <label for="inputAmount" class="block font-mono text-[11px] font-semibold uppercase text-slate-400 mb-1">Claim Amount (₹) *</label>
+            <input
+              type="number"
+              id="inputAmount"
+              required
+              step="1"
+              oninput="updateReceiptInspector()"
+              placeholder="e.g., 14500"
+              class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-amber-400"
+            />
+          </div>
+
+          <div>
+            <label for="inputUtr" class="block font-mono text-[11px] font-semibold uppercase text-slate-400 mb-1">UPI / UTR Reference ID *</label>
+            <input
+              type="text"
+              id="inputUtr"
+              required
+              oninput="updateReceiptInspector()"
+              placeholder="e.g., UTR409281746512"
+              class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-amber-300 font-mono text-xs uppercase focus:outline-none focus:border-amber-400"
+            />
+          </div>
+
+          <div>
+            <label for="inputDate" class="block font-mono text-[11px] font-semibold uppercase text-slate-400 mb-1">Receipt Date *</label>
+            <input
+              type="date"
+              id="inputDate"
+              required
+              value="2026-12-04"
+              onchange="updateReceiptInspector()"
+              class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-amber-400"
+            />
+          </div>
+
+          <div>
+            <label for="inputExifDate" class="block font-mono text-[11px] font-semibold uppercase text-slate-400 mb-1">EXIF / Screenshot Metadata Date</label>
+            <input
+              type="date"
+              id="inputExifDate"
+              value="2026-12-04"
+              onchange="updateReceiptInspector()"
+              class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-slate-300 font-mono text-xs focus:outline-none focus:border-amber-400"
+            />
+          </div>
+
+          <div>
+            <label for="inputNotes" class="block font-mono text-[11px] font-semibold uppercase text-slate-400 mb-1">Notes / Split-Bill Info</label>
+            <input
+              type="text"
+              id="inputNotes"
+              placeholder="e.g., Main stage sound advance"
+              class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-400"
+            />
+          </div>
+
+          <div class="sm:col-span-2 md:col-span-3 pt-1 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-[11px] text-slate-400 font-mono">
+              <span class="text-emerald-400">●</span> Runs 6 deterministic checks before mutating treasury state
+            </div>
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-xs sm:text-sm tracking-wide shadow-lg shadow-emerald-950/50 transition flex items-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              EXECUTE DETERMINISTIC AUDIT
+            </button>
+          </div>
+        </form>
+
+        <!-- Right 4 Cols: Simulated Receipt Metadata & Pre-Flight Telemetry Inspector -->
+        <div class="lg:col-span-4 bg-slate-950/60 p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                Receipt Metadata &amp; Pre-Scan Inspector
+              </span>
+              <span id="inspectorStatusBadge" class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                READY
+              </span>
+            </div>
+            <div id="receiptInspectorBox" class="space-y-2 font-mono text-xs text-slate-300">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 text-[11px] text-slate-400 leading-relaxed">
+            <strong class="text-slate-200 block mb-0.5">Zero-Trust Screenshot Policy:</strong>
+            Visual UPI screenshots can be edited in seconds. This terminal cross-verifies UTR uniqueness, vendor+amount+date split-bill hashes, EXIF metadata vs. claim date, and hard category caps.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. 6-POINT DETERMINISTIC AUDIT ENGINE TELEMETRY MATRIX              -->
+    <!-- =================================================================== -->
+    <section class="bg-panel border border-hairline rounded-xl p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          6-Point Deterministic Audit Engine (Active Rule Matrix)
+        </h3>
+        <span class="font-mono text-[11px] text-slate-400">DETERMINISTIC // ZERO FALSE TRUST</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 font-mono text-xs">
+        <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+          <span class="text-rose-400 font-bold block">RULE-01 [UPI_DUP]</span>
+          <p class="text-[11px] text-slate-400 mt-1 font-sans">Normalized UTR/UPI Ref ID collision across Approved &amp; Disputed logs.</p>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+          <span class="text-pink-400 font-bold block">RULE-02 [SPLIT_CLONE]</span>
+          <p class="text-[11px] text-slate-400 mt-1 font-sans">Same Vendor + Same Date + Exact or 50% Split Amount across claimants.</p>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+          <span class="text-amber-400 font-bold block">RULE-03 [DATE_WINDOW]</span>
+          <p class="text-[11px] text-slate-400 mt-1 font-sans">Receipt date outside Fest Window, post-dated, or EXIF mismatch.</p>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+          <span class="text-purple-400 font-bold block">RULE-04 [CAT_BREACH]</span>
+          <p class="text-[11px] text-slate-400 mt-1 font-sans">Claim amount breaches remaining category budget allocation.</p>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+          <span class="text-orange-400 font-bold block">RULE-05 [TREASURY_CAP]</span>
+          <p class="text-[11px] text-slate-400 mt-1 font-sans">Claim exceeds overall remaining fest treasury balance.</p>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800">
+          <span class="text-sky-400 font-bold block">RULE-06 [FORMAT_INTEGRITY]</span>
+          <p class="text-[11px] text-slate-400 mt-1 font-sans">Invalid/short/placeholder UTR syntax or non-positive rupee value.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. DUAL-PANE AUDIT LEDGER & DISPUTED / REVIEW QUARANTINE VAULT      -->
+    <!-- =================================================================== -->
+    <section class="space-y-4">
+      <!-- Filter, Search & View Switcher Bar -->
+      <div class="bg-panel border border-hairline rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- View Switcher Tabs -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="viewBtnDual"
+            onclick="setPaneMode('dual')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition cursor-pointer"
+          >
+            Dual Command View
+          </button>
+          <button
+            type="button"
+            id="viewBtnQuarantine"
+            onclick="setPaneMode('quarantine')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 transition cursor-pointer"
+          >
+            Quarantine Vault (<span id="tabCountQuarantine">0</span>)
+          </button>
+          <button
+            type="button"
+            id="viewBtnApproved"
+            onclick="setPaneMode('approved')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition cursor-pointer"
+          >
+            Verified Ledger (<span id="tabCountApproved">0</span>)
+          </button>
+        </div>
+
+        <!-- Search & Category Filter -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select
+            id="filterCategorySelect"
+            onchange="renderWorkspace()"
+            class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-amber-400"
+          >
+            <option value="ALL">All Budget Categories</option>
+          </select>
+
+          <input
+            type="text"
+            id="searchLedgerInput"
+            oninput="renderWorkspace()"
+            placeholder="Search Claim ID, UTR, Vendor, Claimant, Rule..."
+            class="w-full sm:w-72 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+          />
+        </div>
+      </div>
+
+      <!-- Dual-Pane Container -->
+      <div id="dualPaneContainer" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+        <!-- PANE A: DISPUTED / REVIEW QUARANTINE VAULT (Left/Top High-Priority) -->
+        <div id="quarantineVaultPane" class="xl:col-span-6 bg-panel border-2 border-rose-500/50 rounded-xl overflow-hidden shadow-2xl">
+          <div class="bg-rose-950/40 border-b border-rose-500/30 px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display text-base font-bold text-white flex items-center gap-2">
+                  Disputed / Review Quarantine Vault
+                  <span id="vaultHeaderBadge" class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-rose-500 text-white font-bold">0 BLOCKED</span>
+                </h3>
+                <p class="text-xs text-rose-200/80">Isolated claims do NOT deduct from category caps or remaining treasury.</p>
+              </div>
+            </div>
+            <div class="text-right font-mono">
+              <span class="text-[10px] uppercase text-rose-300 block">Quarantined Sum</span>
+              <span id="vaultHeaderSum" class="text-base font-bold text-rose-400 tabular-nums">₹0</span>
+            </div>
+          </div>
+
+          <div id="quarantineCardsList" class="p-4 space-y-3.5 max-h-[760px] overflow-y-auto">
+            <!-- Populated dynamically with crimson quarantine cards & side-by-side collision diff -->
+          </div>
+        </div>
+
+        <!-- PANE B: VERIFIED & APPROVED TREASURY LEDGER -->
+        <div id="approvedLedgerPane" class="xl:col-span-6 bg-panel border border-emerald-500/30 rounded-xl overflow-hidden shadow-xl">
+          <div class="bg-emerald-950/30 border-b border-emerald-500/25 px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display text-base font-bold text-white flex items-center gap-2">
+                  Verified &amp; Approved Ledger
+                  <span id="approvedHeaderBadge" class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-bold">0 VERIFIED</span>
+                </h3>
+                <p class="text-xs text-emerald-200/80">Deterministic 6-rule cleared claims deducted accurately from category budgets.</p>
+              </div>
+            </div>
+            <div class="text-right font-mono">
+              <span class="text-[10px] uppercase text-emerald-300 block">Approved Total</span>
+              <span id="approvedHeaderSum" class="text-base font-bold text-emerald-400 tabular-nums">₹0</span>
+            </div>
+          </div>
+
+          <div id="approvedCardsList" class="p-4 space-y-3 max-h-[760px] overflow-y-auto">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: FORENSIC X-RAY AUDIT CERTIFICATE MODAL                       -->
+  <!-- ===================================================================== -->
+  <div id="xrayModal" class="fixed inset-0 bg-black/80 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-panel border border-slate-700 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden">
+      <div class="bg-slate-950 border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <h3 class="font-display text-base font-bold text-white">Forensic Audit X-Ray Certificate</h3>
+        </div>
+        <button type="button" onclick="closeModal('xrayModal')" class="text-slate-400 hover:text-white text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+      <div id="xrayModalBody" class="p-6 max-h-[75vh] overflow-y-auto space-y-4 text-xs">
+        <!-- Populated dynamically -->
+      </div>
+      <div id="xrayModalFooter" class="bg-slate-950 border-t border-slate-800 px-6 py-3.5 flex flex-wrap items-center justify-end gap-2.5">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: TREASURY & CATEGORY CAPS CONFIGURATION MODAL                 -->
+  <!-- ===================================================================== -->
+  <div id="configModal" class="fixed inset-0 bg-black/80 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-panel border border-slate-700 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="bg-slate-950 border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+        <h3 class="font-display text-base font-bold text-white">Fest Treasury &amp; Audit Window Configuration</h3>
+        <button type="button" onclick="closeModal('configModal')" class="text-slate-400 hover:text-white text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+      <form onsubmit="saveTreasuryConfig(event)" class="p-6 space-y-4 text-xs">
+        <div>
+          <label class="block font-mono uppercase text-slate-400 mb-1">Total Fest Treasury Budget (₹)</label>
+          <input type="number" id="cfgTotalTreasury" required min="1000" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono font-bold" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-mono uppercase text-slate-400 mb-1">Fest Start Date</label>
+            <input type="date" id="cfgWindowStart" required class="w-full px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono" />
+          </div>
+          <div>
+            <label class="block font-mono uppercase text-slate-400 mb-1">Fest End Date</label>
+            <input type="date" id="cfgWindowEnd" required class="w-full px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono" />
+          </div>
+          <div>
+            <label class="block font-mono uppercase text-slate-400 mb-1">Current Audit Date</label>
+            <input type="date" id="cfgAuditToday" required class="w-full px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-amber-300 font-mono" />
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-800">
+          <span class="block font-mono uppercase text-amber-400 mb-2">Category Hard-Lock Caps (₹)</span>
+          <div id="cfgCategoryList" class="space-y-2.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('configModal')" class="px-4 py-2 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">Save &amp; Re-Lock Caps</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: BATCH CSV / JSON PASTE IMPORTER MODAL                        -->
+  <!-- ===================================================================== -->
+  <div id="bulkModal" class="fixed inset-0 bg-black/80 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-panel border border-slate-700 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden">
+      <div class="bg-slate-950 border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+        <h3 class="font-display text-base font-bold text-white">Batch CSV / JSON Log Importer &amp; Deterministic Scanner</h3>
+        <button type="button" onclick="closeModal('bulkModal')" class="text-slate-400 hover:text-white text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+      <div class="p-6 space-y-4 text-xs">
+        <p class="text-slate-400">
+          Paste raw JSON array or CSV rows (<code class="font-mono text-amber-300">claimId,claimant,vendor,category,amount,utr,date,notes</code>). Each entry is sequentially audited against the 6 deterministic rules.
+        </p>
+        <textarea
+          id="bulkPasteArea"
+          rows="9"
+          class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-200 font-mono text-xs focus:outline-none focus:border-amber-400"
+        >[
+  {
+    "claimId": "CLM-201",
+    "claimant": "Ananya R. (Hospitality)",
+    "vendor": "Grand Royal Caterers",
+    "category": "Food & Hospitality",
+    "amount": 11500,
+    "utr": "UTR601928374655",
+    "date": "2026-12-03",
+    "notes": "Day 2 VIP & Judge Buffet"
+  },
+  {
+    "claimId": "CLM-202",
+    "claimant": "Siddharth K. (Hospitality)",
+    "vendor": "Grand Royal Caterers",
+    "category": "Food & Hospitality",
+    "amount": 11500,
+    "utr": "UTR601928374655",
+    "date": "2026-12-03",
+    "notes": "Duplicate WhatsApp receipt claim"
+  },
+  {
+    "claimId": "CLM-203",
+    "claimant": "Devansh P. (Tech)",
+    "vendor": "CyberCore Robotics",
+    "category": "Tech & Prizes",
+    "amount": 8500,
+    "utr": "UTR601999881122",
+    "date": "2026-12-10",
+    "notes": "Post-dated edited invoice timestamp"
+  }
+]</textarea>
+        <div id="batchScanSummary" class="hidden p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs"></div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal('bulkModal')" class="px-4 py-2 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800 cursor-pointer">Close</button>
+          <button type="button" onclick="executeBatchScan()" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold cursor-pointer">Run Batch Deterministic Scan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: AUDITOR OVERRIDE WITH MANDATORY REASON MODAL                 -->
+  <!-- ===================================================================== -->
+  <div id="overrideModal" class="fixed inset-0 bg-black/80 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-panel border border-amber-500/40 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="bg-slate-950 border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+        <h3 class="font-display text-base font-bold text-amber-300">Treasurer Manual Override Protocol</h3>
+        <button type="button" onclick="closeModal('overrideModal')" class="text-slate-400 hover:text-white text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+      <form onsubmit="confirmOverrideSubmit(event)" class="p-6 space-y-4 text-xs">
+        <input type="hidden" id="overrideTargetId" />
+        <p class="text-slate-300 leading-relaxed">
+          Overriding a quarantined claim moves it into the <strong class="text-emerald-400">Verified Ledger</strong>. Budget cap guardrails (<code class="font-mono text-amber-300">RULE-04</code> &amp; <code class="font-mono text-amber-300">RULE-05</code>) are still strictly enforced before unlocking.
+        </p>
+        <div>
+          <label class="block font-mono uppercase text-slate-400 mb-1">Mandatory Auditor Justification *</label>
+          <input
+            type="text"
+            id="overrideReasonInput"
+            required
+            placeholder="e.g., Verified physical bank statement with Faculty Advisor"
+            class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-400"
+          />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('overrideModal')" class="px-4 py-2 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">Verify Caps &amp; Override</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: 6-POINT DETERMINISTIC AUDIT ENGINE & TACTICAL STATE       -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'zero_leak_audit_radar_v2';
+
+    const DEFAULT_CONFIG = {
+      totalBudget: 150000,
+      windowStart: '2026-12-01',
+      windowEnd: '2026-12-06',
+      auditToday: '2026-12-05',
+      categories: [
+        { id: 'Stage & Sound', cap: 45000 },
+        { id: 'Food & Hospitality', cap: 35000 },
+        { id: 'Marketing & Merch', cap: 20000 },
+        { id: 'Logistics & Travel', cap: 20000 },
+        { id: 'Tech & Prizes', cap: 30000 },
+      ],
+    };
+
+    let state = {
+      config: JSON.parse(JSON.stringify(DEFAULT_CONFIG)),
+      approved: [],
+      quarantined: [],
+      breachAttemptedCategories: [],
+      paneMode: 'dual', // 'dual' | 'quarantine' | 'approved'
+      nextSeq: 101,
+    };
+
+    // Format currency in Indian Rupees
+    function formatINR(val) {
+      const num = Number(val) || 0;
+      return '₹' + num.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+    }
+
+    // Safe HTML escaping
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Deterministic synthetic hash fingerprint for every claim
+    function computeTelemetryHash(claim) {
+      const raw = `${claim.claimId}|${claim.utr}|${claim.vendor}|${claim.amount}|${claim.date}`;
+      let hash = 2166136261;
+      for (let i = 0; i < raw.length; i++) {
+        hash ^= raw.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return 'SHA-' + (hash >>> 0).toString(16).toUpperCase().padStart(8, '0');
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota issues in restricted frames
+      }
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.config && Array.isArray(parsed.approved) && Array.isArray(parsed.quarantined)) {
+            state = parsed;
+            return true;
+          }
+        }
+      } catch (e) {
+        // Fallback to demo dataset
+      }
+      return false;
+    }
+
+    function generateNextClaimId() {
+      const id = `CLM-${state.nextSeq}`;
+      state.nextSeq += 1;
+      return id;
+    }
+
+    /**
+     * 6-POINT DETERMINISTIC AUDIT ENGINE
+     * Evaluates every rule independently and returns full pass/fail matrix + collision references.
+     */
+    function runDeterministicAudit(candidate) {
+      const normUtr = String(candidate.utr || '').replace(/\s+/g, '').toUpperCase();
+      const normVendor = String(candidate.vendor || '').trim().toLowerCase();
+      const normClaimant = String(candidate.claimant || '').trim().toLowerCase();
+      const amount = Number(candidate.amount);
+      const date = String(candidate.date || '').trim();
+      const exifDate = String(candidate.exifDate || date).trim();
+
+      const allExisting = [...state.approved, ...state.quarantined];
+      const ruleResults = [];
+      const violations = [];
+      let collisionRecord = null;
+
+      // -------------------------------------------------------------------
+      // RULE-01 [UPI_DUP]: Exact or Normalized UPI / UTR Reference ID Match
+      // -------------------------------------------------------------------
+      const utrCollision = allExisting.find(
+        (rec) => String(rec.utr || '').replace(/\s+/g, '').toUpperCase() === normUtr && normUtr.length > 0
+      );
+      if (utrCollision) {
+        collisionRecord = utrCollision;
+        const msg = `UTR "${normUtr}" already registered under ${utrCollision.claimId} (${utrCollision.claimant} — ${utrCollision.status}).`;
+        ruleResults.push({ code: 'RULE-01 [UPI_DUP]', passed: false, detail: msg });
+        violations.push({ code: 'RULE-01 [UPI_DUP]', title: 'Duplicate UPI / UTR Reference ID', detail: msg });
+      } else {
+        ruleResults.push({ code: 'RULE-01 [UPI_DUP]', passed: true, detail: 'Unique UTR reference verified across all ledgers.' });
+      }
+
+      // -------------------------------------------------------------------
+      // RULE-02 [SPLIT_CLONE]: Same Vendor + Same Date + Exact or 50% Split Amount
+      // -------------------------------------------------------------------
+      const splitCollision = allExisting.find((rec) => {
+        const sameVendor = String(rec.vendor || '').trim().toLowerCase() === normVendor;
+        const sameDate = String(rec.date || '').trim() === date;
+        if (!sameVendor || !sameDate) return false;
+        const recAmt = Number(rec.amount);
+        const isExactClone = recAmt === amount;
+        const isHalfSplit = Math.abs(recAmt * 0.5 - amount) < 1 || Math.abs(amount * 0.5 - recAmt) < 1;
+        return isExactClone || isHalfSplit;
+      });
+
+      if (splitCollision && !utrCollision) {
+        collisionRecord = splitCollision;
+        const isHalf = Number(splitCollision.amount) !== amount;
+        const msg = isHalf
+          ? `50/50 Split-Bill anomaly detected: Vendor "${candidate.vendor}" on ${date} already has ${splitCollision.claimId} (${formatINR(splitCollision.amount)}) by ${splitCollision.claimant}.`
+          : `Split-Bill / Double-Claim clone: Identical vendor "${candidate.vendor}", exact amount (${formatINR(amount)}), and date (${date}) already claimed in ${splitCollision.claimId} by ${splitCollision.claimant}.`;
+        ruleResults.push({ code: 'RULE-02 [SPLIT_CLONE]', passed: false, detail: msg });
+        violations.push({ code: 'RULE-02 [SPLIT_CLONE]', title: 'Split-Bill / Double-Claim Fingerprint', detail: msg });
+      } else if (splitCollision && utrCollision) {
+        ruleResults.push({ code: 'RULE-02 [SPLIT_CLONE]', passed: false, detail: `Matches vendor & amount signature of ${splitCollision.claimId}.` });
+      } else {
+        ruleResults.push({ code: 'RULE-02 [SPLIT_CLONE]', passed: true, detail: 'No vendor/amount/date split-bill overlap detected.' });
+      }
+
+      // -------------------------------------------------------------------
+      // RULE-03 [DATE_WINDOW]: Fest Window & EXIF Metadata Tampering Check
+      // -------------------------------------------------------------------
+      let dateViolationMsg = '';
+      if (exifDate && date && exifDate !== date) {
+        dateViolationMsg = `Tampered receipt timestamp: Claimed date (${date}) contradicts screenshot EXIF metadata (${exifDate}).`;
+      } else if (date > state.config.auditToday) {
+        dateViolationMsg = `Post-dated / future receipt (${date}) exceeds current audit date (${state.config.auditToday}).`;
+      } else if (date < state.config.windowStart || date > state.config.windowEnd) {
+        dateViolationMsg = `Receipt date (${date}) falls outside authorized fest window (${state.config.windowStart} to ${state.config.windowEnd}).`;
+      }
+
+      if (dateViolationMsg) {
+        ruleResults.push({ code: 'RULE-03 [DATE_WINDOW]', passed: false, detail: dateViolationMsg });
+        violations.push({ code: 'RULE-03 [DATE_WINDOW]', title: 'Date Window / Timestamp Tampering', detail: dateViolationMsg });
+      } else {
+        ruleResults.push({ code: 'RULE-03 [DATE_WINDOW]', passed: true, detail: `Date (${date}) & EXIF metadata verified within fest window.` });
+      }
+
+      // -------------------------------------------------------------------
+      // RULE-04 [CAT_BREACH]: Category Budget Hard-Cap Check
+      // -------------------------------------------------------------------
+      const catObj = state.config.categories.find((c) => c.id === candidate.category);
+      const catCap = catObj ? Number(catObj.cap) : 0;
+      const catSpent = state.approved
+        .filter((c) => c.category === candidate.category)
+        .reduce((sum, c) => sum + Number(c.amount), 0);
+
+      if (catSpent + amount > catCap) {
+        const excess = catSpent + amount - catCap;
+        const msg = `"${candidate.category}" has ${formatINR(catSpent)} spent of ${formatINR(catCap)} cap (Remaining: ${formatINR(Math.max(0, catCap - catSpent))}). Claim of ${formatINR(amount)} breaches limit by ${formatINR(excess)}.`;
+        ruleResults.push({ code: 'RULE-04 [CAT_BREACH]', passed: false, detail: msg });
+        violations.push({ code: 'RULE-04 [CAT_BREACH]', title: 'Category Budget Hard-Cap Breach', detail: msg });
+      } else {
+        ruleResults.push({ code: 'RULE-04 [CAT_BREACH]', passed: true, detail: `Within "${candidate.category}" cap (${formatINR(catSpent + amount)} / ${formatINR(catCap)}).` });
+      }
+
+      // -------------------------------------------------------------------
+      // RULE-05 [TREASURY_CAP]: Overall Fest Treasury Balance Check
+      // -------------------------------------------------------------------
+      const totalApproved = state.approved.reduce((sum, c) => sum + Number(c.amount), 0);
+      if (totalApproved + amount > state.config.totalBudget) {
+        const overTotal = totalApproved + amount - state.config.totalBudget;
+        const msg = `Total approved spend (${formatINR(totalApproved)}) + ${formatINR(amount)} exceeds total fest treasury (${formatINR(state.config.totalBudget)}) by ${formatINR(overTotal)}.`;
+        ruleResults.push({ code: 'RULE-05 [TREASURY_CAP]', passed: false, detail: msg });
+        violations.push({ code: 'RULE-05 [TREASURY_CAP]', title: 'Total Fest Treasury Cap Breach', detail: msg });
+      } else {
+        ruleResults.push({ code: 'RULE-05 [TREASURY_CAP]', passed: true, detail: `Within overall fest treasury (${formatINR(totalApproved + amount)} / ${formatINR(state.config.totalBudget)}).` });
+      }
+
+      // -------------------------------------------------------------------
+      // RULE-06 [FORMAT_INTEGRITY]: UTR Syntax & Positive Amount Validation
+      // -------------------------------------------------------------------
+      const invalidUtrPattern = /^(TEST|FAKE|1234|0000|XXXX|ABCD|NA|NONE|UTR000)/i.test(normUtr) || normUtr.length < 8;
+      if (!Number.isFinite(amount) || amount <= 0) {
+        const msg = `Invalid claim amount (${candidate.amount}). Must be a positive rupee figure > ₹0.`;
+        ruleResults.push({ code: 'RULE-06 [FORMAT_INTEGRITY]', passed: false, detail: msg });
+        violations.push({ code: 'RULE-06 [FORMAT_INTEGRITY]', title: 'Invalid Amount Integrity', detail: msg });
+      } else if (invalidUtrPattern) {
+        const msg = `Malformed or placeholder UTR Reference ID ("${normUtr}"). Requires valid ≥8-char banking/UPI reference.`;
+        ruleResults.push({ code: 'RULE-06 [FORMAT_INTEGRITY]', passed: false, detail: msg });
+        violations.push({ code: 'RULE-06 [FORMAT_INTEGRITY]', title: 'Tampered / Placeholder UTR Format', detail: msg });
+      } else {
+        ruleResults.push({ code: 'RULE-06 [FORMAT_INTEGRITY]', passed: true, detail: `UTR syntax (${normUtr}) & rupee value verified.` });
+      }
+
+      return {
+        passed: violations.length === 0,
+        normUtr,
+        ruleResults,
+        violations,
+        collisionRecord,
+      };
+    }
+
+    /**
+     * Ingests a claim, executes the 6-point audit, and routes to Approved or Quarantine Vault.
+     */
+    function processClaim(raw, silent = false) {
+      const claimId = String(raw.claimId || generateNextClaimId()).trim().toUpperCase();
+      const candidate = {
+        claimId,
+        claimant: String(raw.claimant || 'Unknown Member').trim(),
+        vendor: String(raw.vendor || 'Unknown Vendor').trim(),
+        category: state.config.categories.some((c) => c.id === raw.category)
+          ? raw.category
+          : state.config.categories[0].id,
+        amount: Number(raw.amount) || 0,
+        utr: String(raw.utr || '').trim(),
+        date: String(raw.date || state.config.auditToday).trim(),
+        exifDate: String(raw.exifDate || raw.date || state.config.auditToday).trim(),
+        notes: String(raw.notes || '').trim(),
+      };
+
+      const audit = runDeterministicAudit(candidate);
+      const record = {
+        ...candidate,
+        utr: audit.normUtr,
+        hash: computeTelemetryHash({ ...candidate, utr: audit.normUtr }),
+        auditedAt: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        ruleResults: audit.ruleResults,
+        violations: audit.violations,
+        collisionRecord: audit.collisionRecord
+          ? {
+              claimId: audit.collisionRecord.claimId,
+              claimant: audit.collisionRecord.claimant,
+              vendor: audit.collisionRecord.vendor,
+              amount: audit.collisionRecord.amount,
+              utr: audit.collisionRecord.utr,
+              date: audit.collisionRecord.date,
+              status: audit.collisionRecord.status,
+            }
+          : null,
+        status: audit.passed ? 'APPROVED' : 'QUARANTINED',
+      };
+
+      if (audit.passed) {
+        state.approved.unshift(record);
+        if (!silent) {
+          showToast(
+            'success',
+            `AUDIT PASSED [${record.claimId}] — "${record.vendor}" (${formatINR(record.amount)}) verified across all 6 rules and committed to ${record.category}.`
+          );
+        }
+      } else {
+        state.quarantined.unshift(record);
+        if (audit.violations.some((v) => v.code.includes('RULE-04'))) {
+          if (!state.breachAttemptedCategories.includes(record.category)) {
+            state.breachAttemptedCategories.push(record.category);
+          }
+        }
+        if (!silent) {
+          const codes = audit.violations.map((v) => v.code).join(', ');
+          showToast(
+            'danger',
+            `LEAK INTERCEPTED [${record.claimId}] — Quarantined under ${codes}. ${formatINR(record.amount)} blocked from treasury disbursement.`
+          );
+        }
+      }
+
+      saveState();
+      return record;
+    }
+
+    // =====================================================================
+    // FORM SUBMISSION & ONE-CLICK TRAP SCENARIO INJECTORS
+    // =====================================================================
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const raw = {
+        claimId: document.getElementById('inputClaimId').value,
+        claimant: document.getElementById('inputClaimant').value,
+        vendor: document.getElementById('inputVendor').value,
+        category: document.getElementById('inputCategory').value,
+        amount: Number(document.getElementById('inputAmount').value),
+        utr: document.getElementById('inputUtr').value,
+        date: document.getElementById('inputDate').value,
+        exifDate: document.getElementById('inputExifDate').value,
+        notes: document.getElementById('inputNotes').value,
+      };
+
+      processClaim(raw, false);
+      document.getElementById('inputClaimId').value = generateNextClaimId();
+      updateReceiptInspector();
+      renderWorkspace();
+    }
+
+    function injectScenario(type) {
+      const randDigits = Math.floor(100000000000 + Math.random() * 899999999999);
+      const nextId = generateNextClaimId();
+
+      if (type === 'valid') {
+        document.getElementById('inputClaimId').value = nextId;
+        document.getElementById('inputClaimant').value = 'Meera S. (Design & Merch)';
+        document.getElementById('inputVendor').value = 'ColorWave Digital Press';
+        document.getElementById('inputCategory').value = 'Marketing & Merch';
+        document.getElementById('inputAmount').value = 4800;
+        document.getElementById('inputUtr').value = `UTR${randDigits}`;
+        document.getElementById('inputDate').value = '2026-12-04';
+        document.getElementById('inputExifDate').value = '2026-12-04';
+        document.getElementById('inputNotes').value = 'Event standees & volunteer ID badges';
+      } else if (type === 'dup_upi') {
+        const target = state.approved[0] || state.quarantined[0] || {
+          utr: 'UTR409281746501',
+          vendor: 'Decibel Pro Audio',
+          category: 'Stage & Sound',
+          amount: 22000,
+          date: '2026-12-02',
+        };
+        document.getElementById('inputClaimId').value = nextId;
+        document.getElementById('inputClaimant').value = 'Karan V. (Cultural Sub-Team)';
+        document.getElementById('inputVendor').value = target.vendor;
+        document.getElementById('inputCategory').value = target.category;
+        document.getElementById('inputAmount').value = target.amount;
+        document.getElementById('inputUtr').value = target.utr;
+        document.getElementById('inputDate').value = target.date;
+        document.getElementById('inputExifDate').value = target.date;
+        document.getElementById('inputNotes').value = 'Re-submitted duplicate WhatsApp UPI screenshot';
+      } else if (type === 'split_clone') {
+        const target = state.approved[0] || {
+          vendor: 'SpiceRoute Hospitality',
+          category: 'Food & Hospitality',
+          amount: 14000,
+          date: '2026-12-03',
+        };
+        document.getElementById('inputClaimId').value = nextId;
+        document.getElementById('inputClaimant').value = 'Tanvi R. (Logistics Wing)';
+        document.getElementById('inputVendor').value = target.vendor;
+        document.getElementById('inputCategory').value = target.category;
+        document.getElementById('inputAmount').value = target.amount;
+        document.getElementById('inputUtr').value = `UTR${randDigits}`; // New UTR, same vendor+amount+date
+        document.getElementById('inputDate').value = target.date;
+        document.getElementById('inputExifDate').value = target.date;
+        document.getElementById('inputNotes').value = 'Split-bill claimed twice across two committee leads';
+      } else if (type === 'edited_date') {
+        document.getElementById('inputClaimId').value = nextId;
+        document.getElementById('inputClaimant').value = 'Nikhil B. (Travel Desk)';
+        document.getElementById('inputVendor').value = 'Apex Fleet Cabs';
+        document.getElementById('inputCategory').value = 'Logistics & Travel';
+        document.getElementById('inputAmount').value = 3600;
+        document.getElementById('inputUtr').value = `UTR${randDigits}`;
+        document.getElementById('inputDate').value = '2026-12-04';
+        document.getElementById('inputExifDate').value = '2026-11-18'; // Mismatched EXIF timestamp!
+        document.getElementById('inputNotes').value = 'Edited receipt date to match fest dates';
+      } else if (type === 'cat_breach') {
+        document.getElementById('inputClaimId').value = nextId;
+        document.getElementById('inputClaimant').value = 'Aarav D. (Pro-Show Night)';
+        document.getElementById('inputVendor').value = 'Nova Laser & Pyro FX';
+        document.getElementById('inputCategory').value = 'Stage & Sound';
+        document.getElementById('inputAmount').value = 34000; // Exceeds Stage & Sound remaining cap
+        document.getElementById('inputUtr').value = `UTR${randDigits}`;
+        document.getElementById('inputDate').value = '2026-12-05';
+        document.getElementById('inputExifDate').value = '2026-12-05';
+        document.getElementById('inputNotes').value = 'Last-minute stage pyro upgrade exceeding cap';
+      }
+
+      updateReceiptInspector();
+      showToast('info', `Scenario populated into Terminal (${nextId}). Click "EXECUTE DETERMINISTIC AUDIT" or inspect metadata on the right.`);
+    }
+
+    /**
+     * Loads 10 realistic Fest Claims (5 Approved + 5 Distinct Fraud Traps)
+     */
+    function loadFestTrapDataset() {
+      state.config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      state.approved = [];
+      state.quarantined = [];
+      state.breachAttemptedCategories = [];
+      state.nextSeq = 101;
+
+      const dataset = [
+        // 5 Clean Verified Claims
+        {
+          claimId: 'CLM-101',
+          claimant: 'Rohan M. (Stage Ops)',
+          vendor: 'Decibel Pro Audio',
+          category: 'Stage & Sound',
+          amount: 22000,
+          utr: 'UTR409281746501',
+          date: '2026-12-02',
+          exifDate: '2026-12-02',
+          notes: 'Main auditorium line-array & wireless mics',
+        },
+        {
+          claimId: 'CLM-102',
+          claimant: 'Sneha K. (Hospitality)',
+          vendor: 'SpiceRoute Hospitality',
+          category: 'Food & Hospitality',
+          amount: 14000,
+          utr: 'UTR409281746519',
+          date: '2026-12-03',
+          exifDate: '2026-12-03',
+          notes: 'Day 1 judges & 140 volunteer meal boxes',
+        },
+        {
+          claimId: 'CLM-103',
+          claimant: 'Vikram S. (PR & Branding)',
+          vendor: 'PrintCraft Offset',
+          category: 'Marketing & Merch',
+          amount: 9500,
+          utr: 'UTR409281746544',
+          date: '2026-12-01',
+          exifDate: '2026-12-01',
+          notes: 'Fest wristbands, lanyards & main gate arch',
+        },
+        {
+          claimId: 'CLM-104',
+          claimant: 'Priya N. (Logistics)',
+          vendor: 'Balaji Tempo & Transport',
+          category: 'Logistics & Travel',
+          amount: 7500,
+          utr: 'UTR409281746588',
+          date: '2026-12-03',
+          exifDate: '2026-12-03',
+          notes: 'Generator diesel & barricade transport',
+        },
+        {
+          claimId: 'CLM-105',
+          claimant: 'Aditya J. (Hackathon Desk)',
+          vendor: 'TechSpark Trophies & Kits',
+          category: 'Tech & Prizes',
+          amount: 15000,
+          utr: 'UTR409281746612',
+          date: '2026-12-04',
+          exifDate: '2026-12-04',
+          notes: 'Winner trophies, shields & participant kits',
+        },
+
+        // 5 Realistic Fraud & Breach Traps
+        // TRAP 1: Duplicate UPI Reference ID (RULE-01)
+        {
+          claimId: 'CLM-106',
+          claimant: 'Kabir T. (Sound Sub-Lead)',
+          vendor: 'Decibel Pro Audio',
+          category: 'Stage & Sound',
+          amount: 22000,
+          utr: 'UTR409281746501',
+          date: '2026-12-02',
+          exifDate: '2026-12-02',
+          notes: 'Duplicate UPI screenshot forwarded in WhatsApp group',
+        },
+        // TRAP 2: Split-Bill Double Claim (RULE-02)
+        {
+          claimId: 'CLM-107',
+          claimant: 'Harshita P. (Hospitality Co-Lead)',
+          vendor: 'SpiceRoute Hospitality',
+          category: 'Food & Hospitality',
+          amount: 7000, // Exact 50% split of CLM-102 (₹14,000) on same vendor & date
+          utr: 'UTR409289991100',
+          date: '2026-12-03',
+          exifDate: '2026-12-03',
+          notes: '50% split bill claimed separately after full bill was approved',
+        },
+        // TRAP 3: Edited / Tampered Timestamp (RULE-03)
+        {
+          claimId: 'CLM-108',
+          claimant: 'Manish G. (Events)',
+          vendor: 'Urban Tandoor Express',
+          category: 'Food & Hospitality',
+          amount: 4200,
+          utr: 'UTR409281746733',
+          date: '2026-12-04',
+          exifDate: '2026-11-21', // Edited receipt date vs EXIF
+          notes: 'Pre-fest personal dinner with edited receipt date',
+        },
+        // TRAP 4: Future Post-Dated Receipt (RULE-03)
+        {
+          claimId: 'CLM-109',
+          claimant: 'Riya D. (Travel)',
+          vendor: 'Metro Executive Cabs',
+          category: 'Logistics & Travel',
+          amount: 5400,
+          utr: 'UTR409281746801',
+          date: '2026-12-11', // Post-dated after fest & audit date
+          exifDate: '2026-12-11',
+          notes: 'Post-dated cab invoice outside fest audit window',
+        },
+        // TRAP 5: Category Budget Hard-Cap Breach (RULE-04)
+        {
+          claimId: 'CLM-110',
+          claimant: 'Aarav D. (Pro-Show Night)',
+          vendor: 'Starlight Concert Rigging',
+          category: 'Stage & Sound',
+          amount: 28000, // Stage & Sound has ₹22,000 spent of ₹45,000 cap; ₹28k exceeds by ₹5,000
+          utr: 'UTR409281746899',
+          date: '2026-12-05',
+          exifDate: '2026-12-05',
+          notes: 'Unbudgeted truss upgrade breaching ₹45,000 Stage & Sound cap',
+        },
+      ];
+
+      state.nextSeq = 111;
+      dataset.forEach((item) => processClaim(item, true));
+      document.getElementById('inputClaimId').value = generateNextClaimId();
+      updateReceiptInspector();
+      renderWorkspace();
+
+      showToast(
+        'danger',
+        'FEST TRAP DATASET LOADED: 5 Verified Claims (₹68,000) approved • 5 Fraud/Breach Traps (₹66,600) intercepted into Quarantine Vault. Leak-Locked Balance: ₹82,000.'
+      );
+    }
+
+    function clearAllLedger() {
+      state.approved = [];
+      state.quarantined = [];
+      state.breachAttemptedCategories = [];
+      state.nextSeq = 101;
+      document.getElementById('inputClaimId').value = generateNextClaimId();
+      document.getElementById('liveAuditToast').classList.add('hidden');
+      saveState();
+      updateReceiptInspector();
+      renderWorkspace();
+    }
+
+    // =====================================================================
+    // RECEIPT METADATA PRE-SCAN INSPECTOR
+    // =====================================================================
+    function updateReceiptInspector() {
+      const utr = (document.getElementById('inputUtr').value || '').replace(/\s+/g, '').toUpperCase();
+      const date = document.getElementById('inputDate').value || '';
+      const exifDate = document.getElementById('inputExifDate').value || '';
+      const amount = Number(document.getElementById('inputAmount').value) || 0;
+      const category = document.getElementById('inputCategory').value;
+
+      const exifMatch = date === exifDate;
+      const inWindow = date >= state.config.windowStart && date <= state.config.windowEnd && date <= state.config.auditToday;
+      const utrDup = [...state.approved, ...state.quarantined].some((r) => r.utr === utr && utr.length > 0);
+
+      const catObj = state.config.categories.find((c) => c.id === category);
+      const catSpent = state.approved.filter((c) => c.category === category).reduce((s, c) => s + Number(c.amount), 0);
+      const catHeadroom = catObj ? catObj.cap - catSpent : 0;
+
+      const badge = document.getElementById('inspectorStatusBadge');
+      if (utrDup || !exifMatch || !inWindow || amount > catHeadroom) {
+        badge.className = 'font-mono text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold';
+        badge.textContent = 'ANOMALY DETECTED';
+      } else {
+        badge.className = 'font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold';
+        badge.textContent = 'TELEMETRY NOMINAL';
+      }
+
+      document.getElementById('receiptInspectorBox').innerHTML = `
+        <div class="flex justify-between py-1 border-b border-slate-800/80">
+          <span class="text-slate-500">UTR Registry Lookup:</span>
+          <span class="${utrDup ? 'text-rose-400 font-bold' : 'text-emerald-400'}">${utr ? (utrDup ? 'COLLISION FOUND' : 'UNIQUE (' + esc(utr) + ')') : 'AWAITING INPUT'}</span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-slate-800/80">
+          <span class="text-slate-500">EXIF vs. Claim Date:</span>
+          <span class="${exifMatch ? 'text-emerald-400' : 'text-rose-400 font-bold'}">${exifMatch ? 'MATCH (' + esc(date) + ')' : 'MISMATCH (' + esc(exifDate) + ' ≠ ' + esc(date) + ')'}</span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-slate-800/80">
+          <span class="text-slate-500">Fest Window Check:</span>
+          <span class="${inWindow ? 'text-emerald-400' : 'text-amber-400 font-bold'}">${inWindow ? 'AUTHORIZED' : 'OUTSIDE WINDOW'}</span>
+        </div>
+        <div class="flex justify-between py-1">
+          <span class="text-slate-500">Category Headroom:</span>
+          <span class="${amount > catHeadroom ? 'text-rose-400 font-bold' : 'text-slate-200'}">${formatINR(catHeadroom)} available</span>
+        </div>
+      `;
+    }
+
+    // =====================================================================
+    // RENDERING WORKSPACE (KPIS, CATEGORY LOCK METERS, DUAL PANES)
+    // =====================================================================
+    function renderWorkspace() {
+      // Sync header window telemetry
+      document.getElementById('headerWindowDisplay').textContent = `${state.config.windowStart} → ${state.config.windowEnd}`;
+      document.getElementById('headerAuditDateDisplay').textContent = state.config.auditToday;
+
+      // Sync dropdowns
+      populateSelects();
+
+      // Calculate exact financials
+      const approvedSum = state.approved.reduce((s, c) => s + Number(c.amount), 0);
+      const quarantinedSum = state.quarantined.reduce((s, c) => s + Number(c.amount), 0);
+      const remaining = state.config.totalBudget - approvedSum;
+      const utilPct = state.config.totalBudget > 0 ? ((approvedSum / state.config.totalBudget) * 100).toFixed(1) : '0.0';
+
+      // KPIs
+      document.getElementById('kpiTotalBudget').textContent = formatINR(state.config.totalBudget);
+      document.getElementById('kpiApprovedSpend').textContent = formatINR(approvedSum);
+      document.getElementById('kpiApprovedCountBadge').textContent = `${state.approved.length} PASSED`;
+      document.getElementById('kpiUtilizationRatio').textContent = `${utilPct}%`;
+
+      document.getElementById('kpiRemainingBalance').textContent = formatINR(remaining);
+      document.getElementById('kpiQuarantinedTotal').textContent = formatINR(quarantinedSum);
+      document.getElementById('kpiQuarantinedCountBadge').textContent = `${state.quarantined.length} TRAPPED`;
+      document.getElementById('headerLeakPrevented').textContent = formatINR(quarantinedSum);
+
+      document.getElementById('tabCountQuarantine').textContent = state.quarantined.length;
+      document.getElementById('tabCountApproved').textContent = state.approved.length;
+      document.getElementById('vaultHeaderBadge').textContent = `${state.quarantined.length} BLOCKED`;
+      document.getElementById('vaultHeaderSum').textContent = formatINR(quarantinedSum);
+      document.getElementById('approvedHeaderBadge').textContent = `${state.approved.length} VERIFIED`;
+      document.getElementById('approvedHeaderSum').textContent = formatINR(approvedSum);
+
+      renderCategoryLockMeters();
+      renderQuarantineVault();
+      renderApprovedLedger();
+      applyPaneVisibility();
+    }
+
+    function populateSelects() {
+      const formSel = document.getElementById('inputCategory');
+      const filterSel = document.getElementById('filterCategorySelect');
+      const prevFormVal = formSel.value;
+      const prevFilterVal = filterSel.value;
+
+      formSel.innerHTML = state.config.categories
+        .map((c) => `<option value="${esc(c.id)}">${esc(c.id)} (${formatINR(c.cap)})</option>`)
+        .join('');
+      if (prevFormVal && state.config.categories.some((c) => c.id === prevFormVal)) {
+        formSel.value = prevFormVal;
+      }
+
+      filterSel.innerHTML =
+        `<option value="ALL">All Budget Categories</option>` +
+        state.config.categories.map((c) => `<option value="${esc(c.id)}">${esc(c.id)}</option>`).join('');
+      if (prevFilterVal && (prevFilterVal === 'ALL' || state.config.categories.some((c) => c.id === prevFilterVal))) {
+        filterSel.value = prevFilterVal;
+      }
+    }
+
+    function renderCategoryLockMeters() {
+      const grid = document.getElementById('categoryMetersGrid');
+      grid.innerHTML = state.config.categories
+        .map((cat) => {
+          const spent = state.approved
+            .filter((c) => c.category === cat.id)
+            .reduce((s, c) => s + Number(c.amount), 0);
+          const headroom = Math.max(0, cat.cap - spent);
+          const pct = cat.cap > 0 ? Math.min(100, (spent / cat.cap) * 100) : 0;
+          const isAtLimit = spent >= cat.cap;
+          const hadBreach = state.breachAttemptedCategories.includes(cat.id);
+
+          let barColor = 'bg-emerald-500';
+          let cardBorder = 'border-slate-800';
+          let statusTag = `<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400">OPEN</span>`;
+
+          if (pct >= 75 && !isAtLimit) {
+            barColor = 'bg-amber-500';
+            statusTag = `<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">NEAR CAP</span>`;
+          }
+          if (isAtLimit || hadBreach) {
+            cardBorder = 'border-rose-500/40';
+            if (isAtLimit) barColor = 'bg-rose-500';
+            statusTag = `<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold">LOCKED / GUARDED</span>`;
+          }
+
+          return `
+            <div class="bg-slate-950/75 border ${cardBorder} rounded-xl p-3.5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-1.5">
+                  <h3 class="text-xs font-bold text-slate-200 leading-snug">${esc(cat.id)}</h3>
+                  ${statusTag}
+                </div>
+                <div class="mt-2 flex items-baseline justify-between font-mono">
+                  <span class="text-sm font-bold text-white tabular-nums">${formatINR(spent)}</span>
+                  <span class="text-[11px] text-slate-500 tabular-nums">/ ${formatINR(cat.cap)}</span>
+                </div>
+              </div>
+              <div class="mt-3">
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full ${barColor} transition-all duration-300" style="width: ${pct}%"></div>
+                </div>
+                <div class="mt-1.5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+                  <span>${pct.toFixed(0)}%</span>
+                  <span>Left: <strong class="text-slate-200">${formatINR(headroom)}</strong></span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderQuarantineVault() {
+      const container = document.getElementById('quarantineCardsList');
+      const query = (document.getElementById('searchLedgerInput').value || '').trim().toLowerCase();
+      const catFilter = document.getElementById('filterCategorySelect').value;
+
+      const filtered = state.quarantined.filter((item) => {
+        if (catFilter !== 'ALL' && item.category !== catFilter) return false;
+        if (!query) return true;
+        const rules = item.violations.map((v) => v.code).join(' ');
+        return `${item.claimId} ${item.claimant} ${item.vendor} ${item.utr} ${item.category} ${rules}`
+          .toLowerCase()
+          .includes(query);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center border border-dashed border-slate-800 rounded-xl text-xs text-slate-500">
+            No quarantined entries matching current filter. Use <strong class="text-amber-400">"Load Fest Trap Dataset"</strong> or inject a trap scenario above.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((item) => {
+          const rulePills = item.violations
+            .map(
+              (v) =>
+                `<span class="inline-block font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 mr-1.5 mb-1">${esc(v.code)}</span>`
+            )
+            .join('');
+
+          const collisionBox = item.collisionRecord
+            ? `
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-950 border border-amber-500/30 text-[11px] font-mono">
+                <span class="text-amber-400 font-bold block mb-1">⚡ SIDE-BY-SIDE COLLISION DIFF:</span>
+                <div class="grid grid-cols-2 gap-2 text-slate-300">
+                  <div class="p-1.5 rounded bg-rose-950/30 border border-rose-500/20">
+                    <span class="text-rose-400 block text-[10px]">INCOMING (${esc(item.claimId)})</span>
+                    <span>${esc(item.claimant)}</span><br/>
+                    <span>UTR: ${esc(item.utr)} • ${formatINR(item.amount)}</span>
+                  </div>
+                  <div class="p-1.5 rounded bg-emerald-950/30 border border-emerald-500/20">
+                    <span class="text-emerald-400 block text-[10px]">EXISTING (${esc(item.collisionRecord.claimId)})</span>
+                    <span>${esc(item.collisionRecord.claimant)}</span><br/>
+                    <span>UTR: ${esc(item.collisionRecord.utr)} • ${formatINR(item.collisionRecord.amount)}</span>
+                  </div>
+                </div>
+              </div>
+            `
+            : '';
+
+          return `
+            <div class="bg-slate-950/90 border border-rose-500/40 rounded-xl p-4 hover:border-rose-400 transition">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">${esc(item.claimId)}</span>
+                    <span class="font-bold text-sm text-white">${esc(item.vendor)}</span>
+                    <span class="text-xs text-slate-400">• ${esc(item.claimant)}</span>
+                  </div>
+                  <div class="mt-1 font-mono text-[11px] text-slate-400 flex flex-wrap items-center gap-2">
+                    <span class="text-amber-300">${esc(item.utr)}</span>
+                    <span>•</span>
+                    <span>${esc(item.category)}</span>
+                    <span>•</span>
+                    <span>Date: ${esc(item.date)}</span>
+                  </div>
+                </div>
+                <div class="text-right font-mono">
+                  <span class="text-base font-extrabold text-rose-400 tabular-nums">${formatINR(item.amount)}</span>
+                  <span class="block text-[10px] text-rose-300/80 uppercase">BLOCKED</span>
+                </div>
+              </div>
+
+              <div class="mt-2.5">
+                ${rulePills}
+                <p class="text-xs text-rose-200/90 mt-1 leading-relaxed">
+                  ${esc(item.violations[0]?.detail || '')}
+                </p>
+              </div>
+
+              ${collisionBox}
+
+              <div class="mt-3 pt-2.5 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onclick="openXrayModal('${esc(item.claimId)}', 'quarantined')"
+                  class="font-mono text-[11px] text-sky-400 hover:text-sky-300 underline cursor-pointer"
+                >
+                  Open Forensic X-Ray Certificate →
+                </button>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="openOverrideModal('${esc(item.claimId)}')"
+                    class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition cursor-pointer"
+                  >
+                    Override &amp; Approve
+                  </button>
+                  <button
+                    type="button"
+                    onclick="confirmPermanentReject('${esc(item.claimId)}')"
+                    class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-rose-600 hover:bg-rose-500 text-white transition cursor-pointer"
+                  >
+                    Confirm Permanent Rejection
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderApprovedLedger() {
+      const container = document.getElementById('approvedCardsList');
+      const query = (document.getElementById('searchLedgerInput').value || '').trim().toLowerCase();
+      const catFilter = document.getElementById('filterCategorySelect').value;
+
+      const filtered = state.approved.filter((item) => {
+        if (catFilter !== 'ALL' && item.category !== catFilter) return false;
+        if (!query) return true;
+        return `${item.claimId} ${item.claimant} ${item.vendor} ${item.utr} ${item.category} ${item.notes}`
+          .toLowerCase()
+          .includes(query);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center border border-dashed border-slate-800 rounded-xl text-xs text-slate-500">
+            No verified transactions in the Approved Ledger yet.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(
+          (item) => `
+            <div class="bg-slate-950/80 border border-emerald-500/25 rounded-xl p-3.5 hover:border-emerald-400/50 transition">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">${esc(item.claimId)}</span>
+                    <span class="font-bold text-sm text-white">${esc(item.vendor)}</span>
+                    <span class="text-xs text-slate-400">• ${esc(item.claimant)}</span>
+                  </div>
+                  <div class="mt-1 font-mono text-[11px] text-slate-400 flex flex-wrap items-center gap-2">
+                    <span class="text-emerald-300">${esc(item.utr)}</span>
+                    <span>•</span>
+                    <span class="px-1.5 py-0.2 rounded bg-slate-900 border border-slate-800 text-slate-300">${esc(item.category)}</span>
+                    <span>•</span>
+                    <span>${esc(item.date)}</span>
+                  </div>
+                  ${item.notes ? `<p class="text-[11px] text-slate-400 mt-1">${esc(item.notes)}</p>` : ''}
+                  ${item.overrideReason ? `<p class="text-[11px] text-amber-300 font-mono mt-1">Override Note: ${esc(item.overrideReason)}</p>` : ''}
+                </div>
+
+                <div class="text-right font-mono">
+                  <span class="text-base font-bold text-emerald-400 tabular-nums">${formatINR(item.amount)}</span>
+                  <span class="block text-[10px] text-emerald-300/80 mt-0.5">
+                    ✓ ${item.overrideReason ? 'AUDITOR OVERRIDE' : '6/6 RULES PASSED'}
+                  </span>
+                </div>
+              </div>
+
+              <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between font-mono text-[10px] text-slate-500">
+                <span>HASH: ${esc(item.hash)}</span>
+                <button
+                  type="button"
+                  onclick="openXrayModal('${esc(item.claimId)}', 'approved')"
+                  class="text-emerald-400 hover:text-emerald-300 underline cursor-pointer"
+                >
+                  Inspect Audit Certificate →
+                </button>
+              </div>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    // =====================================================================
+    // FORENSIC X-RAY CERTIFICATE MODAL & QUARANTINE ACTIONS
+    // =====================================================================
+    function openXrayModal(claimId, bucket) {
+      const list = bucket === 'approved' ? state.approved : state.quarantined;
+      const item = list.find((c) => c.claimId === claimId);
+      if (!item) return;
+
+      const approvedTotal = state.approved.reduce((s, c) => s + Number(c.amount), 0);
+      const remainingTreasury = state.config.totalBudget - approvedTotal;
+
+      document.getElementById('xrayModalBody').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl ${
+          item.status === 'APPROVED'
+            ? 'bg-emerald-950/40 border border-emerald-500/40 text-emerald-200'
+            : 'bg-rose-950/40 border border-rose-500/40 text-rose-200'
+        }">
+          <div>
+            <span class="font-mono text-[10px] uppercase block opacity-80">DETERMINISTIC VERDICT</span>
+            <strong class="font-display text-base">${item.status === 'APPROVED' ? 'VERIFIED & APPROVED FOR DISBURSEMENT' : 'QUARANTINED — LEAK PREVENTED'}</strong>
+          </div>
+          <span class="font-mono text-xs px-2.5 py-1 rounded bg-slate-950/80 border border-slate-700">${esc(item.hash)}</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono">
+          <div><span class="text-slate-500 block text-[10px]">CLAIM ID</span><strong class="text-white">${esc(item.claimId)}</strong></div>
+          <div><span class="text-slate-500 block text-[10px]">UPI / UTR REF</span><strong class="text-amber-300">${esc(item.utr)}</strong></div>
+          <div><span class="text-slate-500 block text-[10px]">AMOUNT</span><strong class="text-white">${formatINR(item.amount)}</strong></div>
+          <div><span class="text-slate-500 block text-[10px]">VENDOR</span><strong class="text-slate-200">${esc(item.vendor)}</strong></div>
+          <div><span class="text-slate-500 block text-[10px]">CLAIMANT</span><strong class="text-slate-200">${esc(item.claimant)}</strong></div>
+          <div><span class="text-slate-500 block text-[10px]">CATEGORY</span><strong class="text-slate-200">${esc(item.category)}</strong></div>
+          <div><span class="text-slate-500 block text-[10px]">CLAIM DATE</span><strong class="text-slate-200">${esc(item.date)}</strong></div>
+          <div><span class="text-slate-500 block text-[10px]">EXIF METADATA</span><strong class="text-slate-200">${esc(item.exifDate || item.date)}</strong></div>
+          <div><span class="text-slate-500 block text-[10px]">AUDITED AT</span><strong class="text-slate-200">${esc(item.auditedAt)}</strong></div>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-[11px] font-bold uppercase text-slate-400 mb-2">6-Point Deterministic Rule Telemetry</h4>
+          <div class="space-y-2">
+            ${item.ruleResults
+              .map(
+                (r) => `
+                  <div class="p-2.5 rounded-lg border ${
+                    r.passed
+                      ? 'bg-emerald-950/20 border-emerald-500/25 text-emerald-200'
+                      : 'bg-rose-950/30 border-rose-500/40 text-rose-200'
+                  } flex items-start justify-between gap-3">
+                    <div>
+                      <strong class="font-mono text-[11px] block">${esc(r.code)}</strong>
+                      <span class="text-[11px] opacity-90">${esc(r.detail)}</span>
+                    </div>
+                    <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded shrink-0 ${
+                      r.passed ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500 text-white'
+                    }">
+                      ${r.passed ? 'PASS' : 'FAIL'}
+                    </span>
+                  </div>
+                `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[11px] flex flex-wrap justify-between gap-2 text-slate-300">
+          <span>Treasury Cap: <strong>${formatINR(state.config.totalBudget)}</strong></span>
+          <span>Approved Total: <strong class="text-emerald-400">${formatINR(approvedTotal)}</strong></span>
+          <span>Leak-Locked Remaining: <strong class="text-amber-300">${formatINR(remainingTreasury)}</strong></span>
+        </div>
+      `;
+
+      document.getElementById('xrayModalFooter').innerHTML = `
+        <button type="button" onclick="closeModal('xrayModal')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold cursor-pointer">
+          Close Certificate
+        </button>
+      `;
+
+      openModal('xrayModal');
+    }
+
+    function confirmPermanentReject(claimId) {
+      const idx = state.quarantined.findIndex((c) => c.claimId === claimId);
+      if (idx === -1) return;
+      const removed = state.quarantined.splice(idx, 1)[0];
+      saveState();
+      renderWorkspace();
+      showToast('info', `PERMANENTLY REJECTED [${removed.claimId}]: Fraudulent claim purged from review queue. Treasury remains untouched.`);
+    }
+
+    function openOverrideModal(claimId) {
+      document.getElementById('overrideTargetId').value = claimId;
+      document.getElementById('overrideReasonInput').value = '';
+      openModal('overrideModal');
+    }
+
+    function confirmOverrideSubmit(e) {
+      e.preventDefault();
+      const claimId = document.getElementById('overrideTargetId').value;
+      const reason = document.getElementById('overrideReasonInput').value.trim();
+      const idx = state.quarantined.findIndex((c) => c.claimId === claimId);
+      if (idx === -1) return;
+
+      const item = state.quarantined[idx];
+      const amount = Number(item.amount);
+
+      // Re-validate Category Cap & Total Treasury Cap before allowing manual override
+      const catObj = state.config.categories.find((c) => c.id === item.category);
+      const catSpent = state.approved.filter((c) => c.category === item.category).reduce((s, c) => s + Number(c.amount), 0);
+      const totalApproved = state.approved.reduce((s, c) => s + Number(c.amount), 0);
+
+      if (catObj && catSpent + amount > catObj.cap) {
+        closeModal('overrideModal');
+        showToast(
+          'danger',
+          `OVERRIDE BLOCKED [${item.claimId}]: Category "${item.category}" cap (${formatINR(catObj.cap)}) would still be breached. Increase category cap in Treasury Config first.`
+        );
+        return;
+      }
+
+      if (totalApproved + amount > state.config.totalBudget) {
+        closeModal('overrideModal');
+        showToast(
+          'danger',
+          `OVERRIDE BLOCKED [${item.claimId}]: Total Fest Treasury (${formatINR(state.config.totalBudget)}) would be exceeded.`
+        );
+        return;
+      }
+
+      state.quarantined.splice(idx, 1);
+      item.status = 'APPROVED';
+      item.overrideReason = reason;
+      state.approved.unshift(item);
+
+      closeModal('overrideModal');
+      saveState();
+      renderWorkspace();
+      showToast('success', `AUDITOR OVERRIDE APPROVED [${item.claimId}]: Unlocked and committed ${formatINR(amount)} to ${item.category}.`);
+    }
+
+    // =====================================================================
+    // TREASURY CONFIGURATION, BATCH IMPORTER & CSV EXPORT
+    // =====================================================================
+    function openTreasuryConfigModal() {
+      document.getElementById('cfgTotalTreasury').value = state.config.totalBudget;
+      document.getElementById('cfgWindowStart').value = state.config.windowStart;
+      document.getElementById('cfgWindowEnd').value = state.config.windowEnd;
+      document.getElementById('cfgAuditToday').value = state.config.auditToday;
+
+      document.getElementById('cfgCategoryList').innerHTML = state.config.categories
+        .map(
+          (cat, i) => `
+            <div class="flex items-center justify-between gap-3">
+              <label class="text-slate-300 font-medium">${esc(cat.id)}</label>
+              <input type="number" data-cat-index="${i}" value="${cat.cap}" min="0" required class="w-36 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-right" />
+            </div>
+          `
+        )
+        .join('');
+
+      openModal('configModal');
+    }
+
+    function saveTreasuryConfig(e) {
+      e.preventDefault();
+      state.config.totalBudget = Number(document.getElementById('cfgTotalTreasury').value) || 150000;
+      state.config.windowStart = document.getElementById('cfgWindowStart').value;
+      state.config.windowEnd = document.getElementById('cfgWindowEnd').value;
+      state.config.auditToday = document.getElementById('cfgAuditToday').value;
+
+      document.querySelectorAll('#cfgCategoryList input').forEach((inp) => {
+        const idx = Number(inp.dataset.catIndex);
+        state.config.categories[idx].cap = Number(inp.value) || 0;
+      });
+
+      closeModal('configModal');
+      saveState();
+      updateReceiptInspector();
+      renderWorkspace();
+      showToast('success', `Treasury parameters updated. Total Budget: ${formatINR(state.config.totalBudget)} | Window: ${state.config.windowStart} → ${state.config.windowEnd}.`);
+    }
+
+    function openBulkImporterModal() {
+      document.getElementById('batchScanSummary').classList.add('hidden');
+      openModal('bulkModal');
+    }
+
+    function executeBatchScan() {
+      const text = document.getElementById('bulkPasteArea').value.trim();
+      const summaryBox = document.getElementById('batchScanSummary');
+      if (!text) return;
+
+      let entries = [];
+      try {
+        if (text.startsWith('[')) {
+          entries = JSON.parse(text);
+        } else {
+          const lines = text.split(/\r?\n/).filter((l) => l.trim());
+          lines.forEach((line, idx) => {
+            const cols = line.split(',').map((c) => c.trim());
+            if (idx === 0 && cols[0].toLowerCase() === 'claimid') return;
+            if (cols.length >= 7) {
+              entries.push({
+                claimId: cols[0],
+                claimant: cols[1],
+                vendor: cols[2],
+                category: cols[3],
+                amount: Number(cols[4]) || 0,
+                utr: cols[5],
+                date: cols[6],
+                notes: cols[7] || '',
+              });
+            }
+          });
+        }
+      } catch (err) {
+        summaryBox.className = 'p-3 rounded-lg bg-rose-950/50 border border-rose-500/40 text-rose-300 font-mono text-xs';
+        summaryBox.textContent = 'PARSE ERROR: Invalid JSON or CSV syntax. Verify format and try again.';
+        summaryBox.classList.remove('hidden');
+        return;
+      }
+
+      let passed = 0;
+      let blocked = 0;
+      entries.forEach((entry) => {
+        const res = processClaim(entry, true);
+        if (res.status === 'APPROVED') passed++;
+        else blocked++;
+      });
+
+      summaryBox.className = 'p-3 rounded-lg bg-slate-950 border border-emerald-500/40 text-slate-200 font-mono text-xs';
+      summaryBox.innerHTML = `BATCH SCAN COMPLETE: Scanned <strong>${entries.length}</strong> records → <span class="text-emerald-400 font-bold">${passed} APPROVED</span> | <span class="text-rose-400 font-bold">${blocked} QUARANTINED</span>.`;
+      summaryBox.classList.remove('hidden');
+
+      renderWorkspace();
+    }
+
+    function exportLedgerCSV() {
+      const headers = ['Status', 'ClaimID', 'Claimant', 'Vendor', 'Category', 'AmountINR', 'UTR_RefID', 'Date', 'ViolatedRules', 'Hash'];
+      const all = [...state.approved, ...state.quarantined];
+      const rows = all.map((r) => [
+        r.status,
+        r.claimId,
+        `"${r.claimant.replace(/"/g, '""')}"`,
+        `"${r.vendor.replace(/"/g, '""')}"`,
+        `"${r.category}"`,
+        r.amount,
+        r.utr,
+        r.date,
+        `"${r.violations.map((v) => v.code).join(' | ')}"`,
+        r.hash,
+      ]);
+
+      const csvContent = [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `ZERO-LEAK-AUDIT-RADAR-LEDGER-${Date.now()}.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // =====================================================================
+    // UI HELPERS (CIPHER DRAWER, PANE MODES, MODALS, TOASTS)
+    // =====================================================================
+    function toggleCipherDrawer() {
+      const drawer = document.getElementById('cipherDrawer');
+      const chevron = document.getElementById('cipherChevron');
+      drawer.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180');
+    }
+
+    function setPaneMode(mode) {
+      state.paneMode = mode;
+      applyPaneVisibility();
+    }
+
+    function applyPaneVisibility() {
+      const qPane = document.getElementById('quarantineVaultPane');
+      const aPane = document.getElementById('approvedLedgerPane');
+
+      if (state.paneMode === 'dual') {
+        qPane.classList.remove('hidden', 'xl:col-span-12');
+        aPane.classList.remove('hidden', 'xl:col-span-12');
+        qPane.classList.add('xl:col-span-6');
+        aPane.classList.add('xl:col-span-6');
+      } else if (state.paneMode === 'quarantine') {
+        qPane.classList.remove('hidden', 'xl:col-span-6');
+        qPane.classList.add('xl:col-span-12');
+        aPane.classList.add('hidden');
+      } else {
+        aPane.classList.remove('hidden', 'xl:col-span-6');
+        aPane.classList.add('xl:col-span-12');
+        qPane.classList.add('hidden');
+      }
+    }
+
+    function showToast(type, message) {
+      const toast = document.getElementById('liveAuditToast');
+      toast.className = 'rounded-xl border p-4 transition-all duration-200 flex items-start justify-between gap-3';
+
+      if (type === 'success') {
+        toast.classList.add('bg-emerald-950/60', 'border-emerald-500/50', 'text-emerald-200');
+      } else if (type === 'danger') {
+        toast.classList.add('bg-rose-950/60', 'border-rose-500/60', 'text-rose-200', 'quarantine-glow');
+      } else {
+        toast.classList.add('bg-slate-900', 'border-amber-500/40', 'text-amber-200');
+      }
+
+      toast.innerHTML = `
+        <div class="flex items-center gap-2.5 font-mono text-xs">
+          <span class="px-2 py-0.5 rounded font-bold ${
+            type === 'success'
+              ? 'bg-emerald-500 text-slate-950'
+              : type === 'danger'
+              ? 'bg-rose-500 text-white'
+              : 'bg-amber-500 text-slate-950'
+          }">${type === 'success' ? 'VERIFIED' : type === 'danger' ? 'ALERT' : 'TELEMETRY'}</span>
+          <span>${esc(message)}</span>
+        </div>
+        <button type="button" onclick="this.parentElement.classList.add('hidden')" class="text-slate-400 hover:text-white font-bold text-lg leading-none cursor-pointer">&times;</button>
+      `;
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      const restored = loadSavedState();
+      if (!restored) {
+        loadFestTrapDataset();
+      } else {
+        document.getElementById('inputClaimId').value = generateNextClaimId();
+        updateReceiptInspector();
+        renderWorkspace();
+      }
+    });
+  </script>
+</body>
+</html>
